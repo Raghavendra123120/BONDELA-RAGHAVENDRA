@@ -1,0 +1,5 @@
+{
+  "name": "Grow Karo",
+  "description": "An AI-powered financial advisor that provides personalized investment advice, assesses financial risks, and offers insights into companies and market trends using the Gemini API.",
+  "requestFramePermissions": []
+}
