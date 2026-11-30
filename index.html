@@ -1,26 +1,345 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gemini Financial Advisor</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <script type="importmap">
-{
-  "imports": {
-    "recharts": "https://aistudiocdn.com/recharts@^3.2.1",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
-  }
-}
-</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghavendra Bondela | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/profile.png">
 </head>
-  <body class="bg-gray-900">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <h2>RAGHAVENDRA.</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    
+<!-- HOME -->
+<section id="home">
+
+    <div class="home-content">
+
+        <img src="assets/profile.png"
+             alt="Raghavendra Bondela"
+             class="profile-photo">
+
+        <h1>Hi, I'm <span>Raghavendra Bondela</span></h1>
+
+        <h3>I am a <span id="typing"></span></h3>
+
+        <p>Welcome to my personal portfolio website.</p>
+
+        <a href="#about" class="btn">Explore More</a>
+
+        <a href="assets/resume.pdf"
+           download="Raghavendra_Bondela_Resume.pdf"
+           class="btn resume-btn">
+           Download My Resume
+        </a>
+
+<div class="home-socials">
+
+    <a href="https://github.com/Raghavendra123120/BONDELA-RAGHAVENDRA"
+       target="_blank">GitHub</a>
+
+    <a href="https://www.linkedin.com/in/bondela-raghavendra-732633357/"
+       target="_blank">LinkedIn</a>
+
+    <a href="mailto:raghavendrabondela@gmail.com">
+       Email Me
+    </a>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am Raghavendra Bondela, a Computer Science
+            student specializing in Artificial Intelligence
+            and Machine Learning.
+
+            I am passionate about software development,
+            problem solving, chess and emerging technologies.
+        </p>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <h2>My Skills</h2>
+
+        <div class="skill">
+            <h3>HTML <span>90%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress html"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>CSS <span>85%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress css"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript <span>75%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress javascript"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Python <span>80%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress python"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Machine Learning <span>70%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress ml"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>React <span>65%</span></h3>
+            <div class="skill-bar">
+                <div class="skill-progress react"></div>
+            </div>
+        </div>
+
+    </section>
+
+<!-- EDUCATION -->
+<section id="education">
+
+    <h2>Education & Achievements</h2>
+
+    <div class="education-card">
+
+        <h3>Undergraduate Education</h3>
+
+        <h4>Dr. RVR NRI Institute</h4>
+
+        <p>Deemed to be University</p>
+
+        <p>Branch: Computer Science & Engineering (AIML)</p>
+
+    </div>
+
+    <div class="education-card">
+
+        <h3>Chess Achievement</h3>
+
+        <h4>Candidate Master</h4>
+
+        <p>Chess Player & Strategic Thinker</p>
+
+    </div>
+
+    <div class="education-card">
+
+        <h3>Technical Interests</h3>
+
+        <p>Artificial Intelligence</p>
+        <p>Machine Learning</p>
+        <p>Software Development</p>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+    <h2>My Certifications</h2>
+
+    <div class="certificate-card">
+        <h3>NPTEL Certification</h3>
+        <h4>Internet of Things (IoT)</h4>
+
+        <p>Platform: NPTEL</p>
+        <p>Score: 76%</p>
+        <p>Certificate Date: October 21, 2026</p>
+
+        <span class="certificate-tag">Certified</span>
+    </div>
+</section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project">
+                <h3>CyberRaksha</h3>
+                <p>
+                    A cybersecurity application for detecting
+                    suspicious files and malicious URLs.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>Student Performance Prediction</h3>
+                <p>
+                    An AI-based system for predicting
+                    student academic performance.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>REX</h3>
+                <p>
+                    Recursive Exploration Explorer -
+                    A multi-agent deep research system.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>Feel free to contact me for projects and collaborations.</p>
+
+    <div class="contact-info">
+
+        <h3>Raghavendra Bondela</h3>
+
+        <p><strong>Branch:</strong> CSE (AIML)</p>
+
+        
+<p>
+    <strong>Email:</strong>
+    <a href="mailto:raghavendrabondela@gmail.com">
+        raghavendrabondela@gmail.com
+    </a>
+</p>
+
+
+        <div class="social-links">
+            <a href="https://github.com/" target="_blank">GitHub</a>
+
+            <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+
+            <a href="https://instagram.com/" target="_blank">Instagram</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 Raghavendra Bondela. All Rights Reserved.</p>
+
+        <div class="social-links">
+            <a href="https://github.com/" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" title="Go to Top">↑</button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 300) {
+                backToTop.style.display = "block";
+            } else {
+                backToTop.style.display = "none";
+            }
+
+        });
+
+        backToTop.addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+const words = [
+    "Software Developer",
+    "AI & ML Student",
+    "Chess Candidate Master",
+    "Tech Explorer"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const typing = document.getElementById("typing");
+    const currentWord = words[wordIndex];
+
+    if (!deleting) {
+        typing.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        typing.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 60 : 100);
+}
+
+typeEffect();
+
+    </script>
+
+</body>
 </html>
