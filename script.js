@@ -21,13 +21,13 @@ document.querySelectorAll("#nav-menu a").forEach(link => {
 // Typing Animation
 
 const roles = [
-    "Computer Science Student",
-    "AI & ML Enthusiast",
+    "Software Developer",
+    "AI/ML Enthusiast",
     "Web Developer",
-    "Future Software Engineer"
+    "Chess Candidate Master"
 ];
 
-const typingText = document.getElementById("typing-text");
+const typingText = document.getElementById("typing");
 
 let roleIndex = 0;
 let charIndex = 0;
@@ -101,3 +101,21 @@ backToTop.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+// Skills Progress Animation
+
+const skillsSection = document.getElementById("skills");
+
+const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            document.querySelectorAll(".skill-progress").forEach(skill => {
+                skill.classList.add("animate");
+            });
+
+            skillObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+skillObserver.observe(skillsSection);

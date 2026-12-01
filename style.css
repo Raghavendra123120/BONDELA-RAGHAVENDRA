@@ -677,3 +677,110 @@ nav a:hover {
     border-radius: 20px;
     font-weight: bold;
 }
+
+/* SKILLS PROGRESS ANIMATION */
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    transition: width 1.5s ease-in-out;
+}
+
+.skill-progress.html {
+    --skill-width: 90%;
+}
+
+.skill-progress.css {
+    --skill-width: 85%;
+}
+
+.skill-progress.javascript {
+    --skill-width: 75%;
+}
+
+.skill-progress.python {
+    --skill-width: 80%;
+}
+
+.skill-progress.ml {
+    --skill-width: 70%;
+}
+
+.skill-progress.react {
+    --skill-width: 65%;
+}
+
+.skill-progress.animate {
+    width: var(--skill-width);
+}
+
+/* CERTIFICATIONS SECTION */
+
+#certifications {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#certifications h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.certificate-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    transition: 0.4s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.certificate-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.certificate-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.certificate-card p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.certificate-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 15px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.certificate-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.certificate-image:hover {
+    transform: scale(1.03);
+}
