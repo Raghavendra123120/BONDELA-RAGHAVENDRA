@@ -1,121 +1,107 @@
 
+// MOBILE NAVIGATION
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
-// Mobile menu
-menuToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
 
-    menuToggle.textContent =
-        navMenu.classList.contains("active") ? "✕" : "☰";
-});
-
-// Close menu after clicking a link
-document.querySelectorAll("#nav-menu a").forEach(link => {
-    link.addEventListener("click", () => {
-        navMenu.classList.remove("active");
-        menuToggle.textContent = "☰";
+        const isOpen = navMenu.classList.contains("active");
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
     });
-});
 
-// Typing Animation
-
-const roles = [
-    "Software Developer",
-    "AI/ML Enthusiast",
-    "Web Developer",
-    "Chess Candidate Master"
-];
-
-const typingText = document.getElementById("typing");
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-    const currentRole = roles[roleIndex];
-
-    typingText.textContent = deleting
-        ? currentRole.substring(0, charIndex--)
-        : currentRole.substring(0, charIndex++);
-
-    let speed = deleting ? 50 : 100;
-
-    if (!deleting && charIndex > currentRole.length) {
-        deleting = true;
-        speed = 1200;
-    }
-
-    if (deleting && charIndex < 0) {
-        deleting = false;
-        charIndex = 0;
-        roleIndex = (roleIndex + 1) % roles.length;
-    }
-
-    setTimeout(typeEffect, speed);
+    document.querySelectorAll(".nav-menu a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("active");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
 }
 
-typeEffect();
+// TYPING ANIMATION
+const typingElement = document.getElementById("typing");
 
+if (typingElement) {
+    const roles = [
+        "Computer Science Student",
+        "AI & ML Enthusiast",
+        "Web Developer",
+        "Future Software Engineer",
+        "Chess Candidate Master"
+    ];
 
-// Scroll Reveal Animation
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-const revealElements = document.querySelectorAll(
-    "#about, #skills, #projects, #contact"
-);
+    function typeEffect() {
+        const currentRole = roles[roleIndex];
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
+        typingElement.textContent = currentRole.substring(0, charIndex);
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
+        if (!deleting) {
+            charIndex++;
+
+            if (charIndex > currentRole.length) {
+                deleting = true;
+                setTimeout(typeEffect, 1200);
+                return;
+            }
+        } else {
+            charIndex--;
+
+            if (charIndex < 0) {
+                deleting = false;
+                charIndex = 0;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
         }
+
+        setTimeout(typeEffect, deleting ? 45 : 90);
+    }
+
+    typeEffect();
+}
+
+// BACK TO TOP BUTTON
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    window.addEventListener("scroll", () => {
+        backToTop.style.display =
+            window.scrollY > 300 ? "flex" : "none";
     });
-}, {
-    threshold: 0.1
-});
 
-revealElements.forEach(element => {
-    observer.observe(element);
-});
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
 
-// Back To Top Button
-
-const backToTop = document.getElementById("back-to-top");
+// ACTIVE NAVIGATION
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-menu a");
 
 window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        backToTop.style.display = "block";
-    } else {
-        backToTop.style.display = "none";
-    }
-});
+    let currentSection = "";
 
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-// Skills Progress Animation
-
-const skillsSection = document.getElementById("skills");
-
-const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            document.querySelectorAll(".skill-progress").forEach(skill => {
-                skill.classList.add("animate");
-            });
-
-            skillObserver.unobserve(entry.target);
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            currentSection = section.getAttribute("id");
         }
     });
-}, { threshold: 0.3 });
 
-skillObserver.observe(skillsSection);
+    navLinks.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentSection}`
+        );
+    });
+});
+
+console.log("Raghavendra Portfolio Loaded Successfully!");
