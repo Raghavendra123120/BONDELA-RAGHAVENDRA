@@ -8,7 +8,7 @@
     <meta name="description" content="Raghavendra Bondela - Computer Science student, AI & ML enthusiast, software developer and chess player.">
 
     <title>Raghavendra Bondela | Futuristic Portfolio</title>
-
+<meta name="google-site-verification" content="cvjQ83ZTEgJMsKJlqnfIn8ad0IjRfRrznV1gpiVpUcE" />
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="assets/profile.png">
 
@@ -440,7 +440,40 @@
     <button id="backToTop" title="Go to Top" aria-label="Back to top">
         ↑
     </button>
+<!-- AI PERSONAL ASSISTANT -->
+<div class="ai-assistant">
+    <button id="ai-toggle" aria-label="Open AI Assistant">
+        🤖
+    </button>
 
+    <div class="ai-chatbox" id="ai-chatbox" hidden>
+        <div class="ai-header">
+            <div>
+                <h3>Raghavendra AI</h3>
+                <span>● Online Assistant</span>
+            </div>
+            <button id="ai-close" aria-label="Close chat">×</button>
+        </div>
+
+        <div class="ai-messages" id="ai-messages">
+            <div class="ai-message bot">
+                Hi! 👋 I'm Raghavendra's AI assistant.
+                Ask me anything about his skills and projects!
+            </div>
+        </div>
+
+        <form id="ai-form">
+            <input
+                type="text"
+                id="ai-input"
+                placeholder="Ask me something..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">➤</button>
+        </form>
+    </div>
+</div>
     <!-- JAVASCRIPT -->
     <script type="module" src="/script.js"></script>
 
