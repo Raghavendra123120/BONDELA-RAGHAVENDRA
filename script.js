@@ -105,3 +105,91 @@ window.addEventListener("scroll", () => {
 });
 
 console.log("Raghavendra Portfolio Loaded Successfully!");
+
+/* =====================================
+   SCROLL REVEAL OBSERVER
+===================================== */
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+const revealElements = document.querySelectorAll(
+    ".section:not(.hero), .project"
+);
+
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal", "is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
+// INTERACTIVE MOUSE GLOW
+
+document.querySelectorAll(".project").forEach(card => {
+    card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+    });
+});
+
+/* PREMIUM CURSOR FOLLOWER */
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const cursor = document.createElement("div");
+    cursor.className = "cursor-glow";
+    document.body.appendChild(cursor);
+
+    document.addEventListener("mousemove", (e) => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+    });
+
+    document.querySelectorAll("a, button, .project").forEach(item => {
+        item.addEventListener("mouseenter", () => {
+            cursor.classList.add("active");
+        });
+
+        item.addEventListener("mouseleave", () => {
+            cursor.classList.remove("active");
+        });
+    });
+}
+// PREMIUM CUSTOM CURSOR
+const cursor = document.createElement("div");
+cursor.className = "custom-cursor";
+document.body.appendChild(cursor);
+
+document.addEventListener("mousemove", (e) => {
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+});
+
+document.querySelectorAll("a, button, .project").forEach(item => {
+    item.addEventListener("mouseenter", () => {
+        cursor.style.width = "22px";
+        cursor.style.height = "22px";
+    });
+
+    item.addEventListener("mouseleave", () => {
+        cursor.style.width = "12px";
+        cursor.style.height = "12px";
+    });
+});
